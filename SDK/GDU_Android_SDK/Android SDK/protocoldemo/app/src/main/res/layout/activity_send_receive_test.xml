@@ -1,0 +1,428 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingBottom="@dimen/activity_vertical_margin"
+    android:paddingLeft="@dimen/activity_horizontal_margin"
+    android:paddingRight="@dimen/activity_horizontal_margin"
+    android:paddingTop="@dimen/activity_vertical_margin"
+    tools:context="com.gail.protocoldemo.SendReceiveTestActivity">
+
+
+    <LinearLayout
+        android:id="@+id/linearLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentTop="true"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="飞行模式：" />
+
+        <Button
+            android:id="@+id/btn_mode_gps"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="GPS" />
+
+        <Button
+            android:id="@+id/btn_mode_attitude"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="姿态" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/linearLayout2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/linearLayout"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="控制手设置：" />
+
+        <Button
+            android:id="@+id/btn_china"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="中国手" />
+
+        <Button
+            android:id="@+id/btn_america"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="美国手" />
+
+        <Button
+            android:id="@+id/btn_japan"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="日本手" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/linearLayout3"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/linearLayout2"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="限高限距：" />
+
+
+        <EditText
+            android:id="@+id/edt_return_altitude"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:hint="返航高度" />
+
+        <EditText
+            android:id="@+id/edt_altitude_limit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:hint="高度" />
+
+        <EditText
+            android:id="@+id/edt_distance_limit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:hint="距离" />
+
+        <CheckBox
+            android:id="@+id/cbx_limit_switch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="限制开关" />
+
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/linearLayout4"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/linearLayout3"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="相机测试：" />
+
+        <Button
+            android:id="@+id/btn_photo"
+            style="?android:attr/buttonStyleSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="拍照" />
+
+        <Button
+            android:id="@+id/btn_video"
+            style="?android:attr/buttonStyleSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="录像" />
+
+        <Button
+            android:id="@+id/btn_ev"
+            style="?android:attr/buttonStyleSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="EV" />
+
+        <Button
+            android:id="@+id/btn_wb"
+            style="?android:attr/buttonStyleSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="WB" />
+
+        <Button
+            android:id="@+id/btn_format"
+            style="?android:attr/buttonStyleSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="clear"
+            android:textAllCaps="false" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/linearLayout7"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/linearLayout4"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="航点测试：" />
+
+        <EditText
+            android:id="@+id/edt_waypoint_altitude"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:hint="高度" />
+
+        <EditText
+            android:id="@+id/edt_waypoint_long"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:hint="经度" />
+
+        <EditText
+            android:id="@+id/edt_waypoint_lati"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:hint="纬度" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/linearLayout5"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/linearLayout4"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="全局：" />
+
+        <Button
+            android:id="@+id/btn_calibrate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="校磁" />
+
+        <Button
+            android:id="@+id/btn_get_params"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="反馈全局参数" />
+
+
+    </LinearLayout>
+
+    <View
+        android:id="@+id/linearLayout6"
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:layout_below="@id/linearLayout5"
+        android:background="@android:color/darker_gray"
+        android:orientation="horizontal" />
+
+    <LinearLayout
+        android:id="@+id/linearLayout8"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/linearLayout6"
+        android:layout_centerHorizontal="true"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tv_control_hand"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="控制手："
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <TextView
+            android:id="@+id/tv_calibrate_state"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="校磁状态："
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/linearLayout9"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/linearLayout8"
+        android:layout_centerHorizontal="true"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tv_gimbal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="云台方位，俯仰，横滚："
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <TextView
+            android:id="@+id/tv_gimbal_state"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/linearLayout10"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/linearLayout9"
+        android:layout_centerHorizontal="true"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tv_location"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="飞机经度，纬度："
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <TextView
+            android:id="@+id/tv_start_point"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="是否起点"
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/linearLayout11"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/linearLayout10"
+        android:layout_centerHorizontal="true"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tv_plane"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="飞机方位，俯仰，横滚："
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <TextView
+            android:id="@+id/tv_plane_elec"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="飞机电量"
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/linearLayout12"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/linearLayout11"
+        android:layout_centerHorizontal="true"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tv_rc_connect"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="连接状态："
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <TextView
+            android:id="@+id/tv_rc_power"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="遥控电量："
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/linearLayout13"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/linearLayout12"
+        android:layout_centerHorizontal="true"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tv_recording_state"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="录像状态："
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <TextView
+            android:id="@+id/tv_satellite_num"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="卫星颗数："
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+        <TextView
+            android:id="@+id/tv_format_state"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="格式化状态："
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/linearLayout14"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/linearLayout13"
+        android:layout_centerHorizontal="true"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tv_c1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="c1："
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <TextView
+            android:id="@+id/tv_c2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="c2:"
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <TextView
+            android:id="@+id/tv_altitude"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="高度："
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <TextView
+            android:id="@+id/tv_flight_mode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="模式："
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <TextView
+            android:id="@+id/tv_unlock_state"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="解锁状态："
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+    </LinearLayout>
+
+</RelativeLayout>

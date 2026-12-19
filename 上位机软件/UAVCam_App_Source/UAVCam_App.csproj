@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net472</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>UAVCam</RootNamespace>
+    <AssemblyName>UAVCam_App</AssemblyName>
+    <LangVersion>8.0</LangVersion>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <DebugType>full</DebugType>
+    <DebugSymbols>true</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 测试与本地工具不参与主程序编译 -->
+    <Compile Remove="tests\**" />
+    <Compile Remove="tools\**" />
+    <EmbeddedResource Remove="tests\**" />
+    <EmbeddedResource Remove="tools\**" />
+    <None Remove="tests\**" />
+    <None Remove="tools\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- UVC (DirectShow) 相机枚举与取流；GeneratePathProperty 用于把依赖 DLL 嵌入 exe（单文件打包） -->
+    <PackageReference Include="AForge" Version="2.2.5" GeneratePathProperty="true" />
+    <PackageReference Include="AForge.Video" Version="2.2.5" GeneratePathProperty="true" />
+    <PackageReference Include="AForge.Video.DirectShow" Version="2.2.5" GeneratePathProperty="true" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 以嵌入资源形式随 exe 分发：仅拷贝 exe 到任意位置即可运行（同目录有 DLL 时优先用 DLL） -->
+    <EmbeddedResource Include="$(PkgAForge)\lib\AForge.dll">
+      <LogicalName>UAVCam.Embedded.AForge.dll</LogicalName>
+      <Visible>false</Visible>
+    </EmbeddedResource>
+    <EmbeddedResource Include="$(PkgAForge_Video)\lib\AForge.Video.dll">
+      <LogicalName>UAVCam.Embedded.AForge.Video.dll</LogicalName>
+      <Visible>false</Visible>
+    </EmbeddedResource>
+    <EmbeddedResource Include="$(PkgAForge_Video_DirectShow)\lib\AForge.Video.DirectShow.dll">
+      <LogicalName>UAVCam.Embedded.AForge.Video.DirectShow.dll</LogicalName>
+      <Visible>false</Visible>
+    </EmbeddedResource>
+  </ItemGroup>
+
+</Project>

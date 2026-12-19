@@ -1,0 +1,18 @@
+# Build output
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.log
+
+# Visual Studio
+.vs/
+*.csproj.user
+*.sln.docstates
+
+# Test / local artifacts
+TestResults/
+artifacts/
+*.tmp
+*.bak
